@@ -95,7 +95,7 @@ Dom.createMedia = function (mediaInfo, className) {
 	if (isVideo) {
 		media.muted = true;
 		media.loop = true;
-		media.autoplay = true;
+		media.preload = "metadata";
 		media.playsInline = true;
 		media.setAttribute("aria-label", name);
 

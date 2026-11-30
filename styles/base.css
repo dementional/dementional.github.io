@@ -85,6 +85,7 @@ body::after {
 	z-index: -1;
 	pointer-events: none;
 	transition: background-color 0.3s ease;
+	will-change: transform;
 }
 
 body::before {
@@ -94,9 +95,23 @@ body::before {
 }
 
 body::after {
+	inset: -200px 0 0 -200px;
 	background-color: var(--motif);
 	-webkit-mask: var(--texture-motif) 0 0 / 200px 200px repeat;
 	mask: var(--texture-motif) 0 0 / 200px 200px repeat;
+	animation: motif-drift 60s linear infinite;
+}
+
+@keyframes motif-drift {
+	to {
+		transform: translate(200px, 200px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body::after {
+		animation: none;
+	}
 }
 
 h1,

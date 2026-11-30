@@ -23,13 +23,7 @@
 	align-items: center;
 }
 
-.projects .project:nth-child(even) {
-	transform: rotate(0.5deg);
-}
 
-.projects .project:nth-child(odd) {
-	transform: rotate(-0.5deg);
-}
 
 .project-lead h3 {
 	font-size: var(--step-2);

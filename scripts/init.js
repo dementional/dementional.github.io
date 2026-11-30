@@ -8,7 +8,8 @@ import Face from "./Functionalities/Face.js";
 import Bounce from "./Functionalities/Bounce.js";
 import Seeds from "./Functionalities/Seeds.js";
 import Lightbox from "./Functionalities/Lightbox.js";
+import Videos from "./Functionalities/Videos.js";
 
-const FUNCTIONALITIES = [Theme, Content, Samples, Rail, Copy, Collapse, Face, Bounce, Seeds, Lightbox];
+const FUNCTIONALITIES = [Theme, Content, Samples, Rail, Copy, Collapse, Face, Bounce, Seeds, Lightbox, Videos];
 
 for (const functionality of FUNCTIONALITIES) functionality.init();
