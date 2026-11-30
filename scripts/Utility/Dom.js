@@ -1,0 +1,111 @@
+const VIDEO_PATTERN = /\.(mp4|webm)$/i;
+const MARK_PATTERN = /\{\{(.+?)\}\}/;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+const Dom = {};
+
+Dom.isVideo = function (source) {
+	const isVideo = VIDEO_PATTERN.test(source);
+
+	return isVideo;
+};
+
+Dom.isReducedMotion = function () {
+	const isReducedMotion = window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+	return isReducedMotion;
+};
+
+Dom.create = function (tagName, className, text) {
+	const element = document.createElement(tagName);
+
+	if (className) element.className = className;
+	if (text) element.textContent = text;
+
+	return element;
+};
+
+Dom.createMarked = function (tagName, className, text) {
+	const element = Dom.create(tagName, className);
+	const parts = text.split(MARK_PATTERN);
+
+	parts.forEach((part, index) => {
+		if (!(part)) return;
+
+		const isMarked = index % 2 === 1;
+		element.append(isMarked ? Dom.create("span", "outline", part) : part);
+	});
+
+	return element;
+};
+
+Dom.createLink = function (className, text, url) {
+	const link = Dom.create("a", className, text);
+	link.href = url;
+
+	return link;
+};
+
+Dom.createIconLink = function (className, text, url, iconName) {
+	const link = Dom.createLink(className, text, url);
+	const icon = Dom.create("span", `icon icon-${iconName}`);
+
+	icon.setAttribute("aria-hidden", "true");
+	link.prepend(icon);
+
+	return link;
+};
+
+Dom.createGallery = function (galleryInfo, className) {
+	const gallery = Dom.create("div", className);
+	for (const mediaInfo of galleryInfo) gallery.append(Dom.createMedia(mediaInfo));
+
+	return gallery;
+};
+
+Dom.createLinkedText = function (tagName, className, text, linkText, url) {
+	if (!(url)) return Dom.create(tagName, className, text);
+
+	const element = Dom.create(tagName, className);
+	const [before, after] = text.split("{link}");
+	const link = Dom.createLink("text-link", linkText, url);
+
+	element.append(before, link, after ?? "");
+
+	return element;
+};
+
+Dom.createMedia = function (mediaInfo, className) {
+	const source = mediaInfo.source;
+	const name = mediaInfo.name;
+
+	if (!(source)) {
+		const placeholder = Dom.create("div", `media placeholder ${className ?? ""}`);
+		placeholder.setAttribute("role", "img");
+		placeholder.setAttribute("aria-label", `Placeholder for ${name}`);
+		placeholder.append(Dom.create("span", null, name));
+
+		return placeholder;
+	}
+
+	const isVideo = Dom.isVideo(source);
+	const media = Dom.create(isVideo ? "video" : "img", `media ${className ?? ""}`);
+	media.src = source;
+
+	if (isVideo) {
+		media.muted = true;
+		media.loop = true;
+		media.autoplay = true;
+		media.playsInline = true;
+		media.setAttribute("aria-label", name);
+
+		return media;
+	}
+
+	media.alt = name;
+	media.loading = "lazy";
+
+	return media;
+};
+
+export default Dom;

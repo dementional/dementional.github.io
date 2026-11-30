@@ -1,0 +1,35 @@
+.gallery {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.gallery .media {
+	box-shadow: 0 6px 0 var(--line);
+}
+
+.gallery-icons {
+	grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
+	align-items: start;
+}
+
+.gallery-interface {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.shape-square {
+	aspect-ratio: 1;
+}
+
+.shape-wide {
+	aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 520px) {
+	.gallery-icons {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gallery-icons .shape-square {
+		max-width: 14rem;
+	}
+}

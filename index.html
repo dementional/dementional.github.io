@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<script>
+		(function () {
+			var theme = null;
+
+			try {
+				theme = localStorage.getItem("theme");
+			} catch (e) {}
+
+			if (theme !== "light" && theme !== "dark") {
+				var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+				theme = prefersLight ? "light" : "dark";
+			}
+
+			document.documentElement.setAttribute("data-theme", theme);
+		})();
+	</script>
+	<meta name="theme-color" content="#24262e">
+	<title>dementional | Roblox developer</title>
+	<meta name="description" content="Roblox developer for 7 years. I script, build UI and draw a bit">
+	<link rel="icon" type="image/png" href="favicon.png">
+	<link rel="apple-touch-icon" href="favicon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Nunito:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles/base.css">
+	<link rel="stylesheet" href="styles/theme.css">
+	<link rel="stylesheet" href="styles/rail.css">
+	<link rel="stylesheet" href="styles/hero.css">
+	<link rel="stylesheet" href="styles/sections.css">
+	<link rel="stylesheet" href="styles/code.css">
+	<link rel="stylesheet" href="styles/projects.css">
+	<link rel="stylesheet" href="styles/gallery.css">
+	<link rel="stylesheet" href="styles/prices.css">
+	<link rel="stylesheet" href="styles/lightbox.css">
+	<script type="module" src="scripts/init.js"></script>
+</head>
+<body>
+	<a class="skip" href="#x">Skip to my work</a>
+
+	<button class="theme-toggle" id="theme-toggle" type="button">
+		<svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+			<circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+			<path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/>
+			<path d="M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>
+		</svg>
+
+		<svg class="theme-moon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+			<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+		</svg>
+	</button>
+
+	<nav class="rail" id="rail" aria-label="Sections">
+		<div class="rail-thumb"></div>
+	</nav>
+
+	<header class="hero" id="top">
+		<div class="hero-icon" id="hero-icon" aria-hidden="true"></div>
+
+		<h1 class="greeting" id="greeting"></h1>
+
+		<div class="hero-copy">
+			<div class="intro" id="intro"></div>
+			<p class="facts" id="facts"></p>
+			<ul class="contacts" id="contacts"></ul>
+		</div>
+	</header>
+
+	<main>
+		<section class="section" id="x" aria-labelledby="x-title">
+			<h2 class="section-title" id="x-title"></h2>
+
+			<div class="samples">
+				<div class="samples-head">
+					<h3 id="samples-title"></h3>
+				</div>
+				<div class="samples-media" id="samples-media"></div>
+				<div class="tabs" id="sample-tabs" role="tablist" aria-label="Code samples"></div>
+				<div id="sample-panels"></div>
+			</div>
+
+			<div class="showcases" id="showcases"></div>
+
+			<template id="showcase-template">
+				<article class="card showcase">
+					<div class="showcase-head">
+						<span class="tag"></span>
+						<h3 class="showcase-title"></h3>
+						<p class="showcase-text"></p>
+						<ul class="showcase-links"></ul>
+					</div>
+					<div class="samples">
+						<div class="tabs" role="tablist"></div>
+						<div class="showcase-panels"></div>
+					</div>
+				</article>
+			</template>
+		</section>
+
+		<section class="section" id="y" aria-labelledby="y-title">
+			<h2 class="section-title" id="y-title"></h2>
+
+			<div class="projects" id="projects"></div>
+
+			<h3 class="sub-title" id="other-title"></h3>
+			<div class="cards" id="other"></div>
+		</section>
+
+		<section class="section" id="z" aria-labelledby="z-title">
+			<h2 class="section-title" id="z-title"></h2>
+
+			<h3 class="sub-title" id="icons-title"></h3>
+			<div class="gallery gallery-icons" id="icons"></div>
+
+			<h3 class="sub-title" id="interface-title"></h3>
+			<div class="gallery gallery-interface" id="interface"></div>
+		</section>
+
+		<section class="section" id="prices" aria-labelledby="prices-title">
+			<h2 class="section-title" id="prices-title"></h2>
+
+			<div class="card price-card">
+				<p class="price-note" id="price-note"></p>
+				<ul class="price-lines" id="price-lines"></ul>
+				<a id="prices-contact"></a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<p id="footer-text"></p>
+		<a href="#top">Back to the top</a>
+	</footer>
+</body>
+</html>

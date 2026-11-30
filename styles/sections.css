@@ -1,0 +1,131 @@
+main {
+	display: grid;
+	gap: var(--section-gap);
+	padding-bottom: var(--section-gap);
+}
+
+.section {
+	--axis: var(--yellow);
+	display: grid;
+	gap: clamp(1.5rem, 3vw, 2.25rem);
+	width: var(--page);
+	min-width: 0;
+	margin: 0 auto;
+	padding-top: clamp(1rem, 3vw, 2rem);
+	scroll-margin-top: 1rem;
+}
+
+.section-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 0.75rem;
+	font-size: var(--step-3);
+}
+
+.axis-badge {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 1.3em;
+	aspect-ratio: 1;
+	padding: 0;
+	box-sizing: border-box;
+	border: 3px solid var(--stroke);
+	border-radius: 50%;
+	background: var(--stroke);
+	color: var(--axis);
+	font-size: 0.6em;
+	line-height: 1;
+	-webkit-text-stroke: 0;
+	text-shadow: none;
+}
+
+.sub-title {
+	margin-bottom: -0.5rem;
+	font-size: var(--step-2);
+}
+
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	gap: 1.5rem;
+}
+
+.cards > .card {
+	display: grid;
+	align-content: start;
+	gap: 0.5rem;
+	padding: 1.25rem;
+}
+
+.cards > .card:nth-child(odd) {
+	transform: rotate(-0.8deg);
+}
+
+.cards > .card:nth-child(even) {
+	transform: rotate(0.8deg);
+}
+
+.showcases {
+	display: grid;
+	gap: clamp(1.5rem, 3vw, 2.25rem);
+	min-width: 0;
+}
+
+.showcase {
+	display: grid;
+	gap: 1.25rem;
+	padding: clamp(1.1rem, 3vw, 1.75rem);
+}
+
+.showcase-head {
+	display: grid;
+	gap: 0.6rem;
+	justify-items: start;
+}
+
+.showcase-logo {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: clamp(4.5rem, 12vw, 7rem);
+}
+
+.showcase-head h3 {
+	font-size: var(--step-2);
+}
+
+.showcase-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 0.35rem;
+	padding: 0;
+	list-style: none;
+}
+
+.card p {
+	color: var(--soft);
+}
+
+.tag {
+	justify-self: start;
+	padding: 0.05rem 0.7rem 0.15rem;
+	border: 2px solid var(--stroke);
+	border-radius: 999px;
+	background: var(--axis);
+	color: var(--stroke);
+	font: 400 var(--step-0) / 1.3 var(--display);
+}
+
+.tag-inline {
+	display: inline-block;
+	line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cards > .card:nth-child(n) {
+		transform: none;
+	}
+}
