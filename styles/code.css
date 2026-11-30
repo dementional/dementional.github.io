@@ -164,7 +164,7 @@
 	position: absolute;
 	left: 3px;
 	right: 3px;
-	bottom: 3px;
+	bottom: calc(3px + var(--scrollbar-height, 0px));
 	height: 6rem;
 	border-radius: 0 0 var(--radius) var(--radius);
 	background: linear-gradient(transparent, var(--stroke) 85%);
@@ -174,7 +174,7 @@
 .collapse-button {
 	position: absolute;
 	left: 50%;
-	bottom: 0.9rem;
+	bottom: calc(0.9rem + var(--scrollbar-height, 0px));
 	z-index: 1;
 	min-height: 2.25rem;
 	padding: 0.1rem 1rem 0.2rem;

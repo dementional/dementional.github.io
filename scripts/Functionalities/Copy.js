@@ -13,9 +13,12 @@ Copy.setLabel = function (button, text, isPopped) {
 Copy.setScrollbarSize = function (frame, pre) {
 	const style = getComputedStyle(pre);
 	const borders = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+	const verticalBorders = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 	const scrollbarSize = Math.max(pre.offsetWidth - pre.clientWidth - borders, 0);
+	const scrollbarHeight = Math.max(pre.offsetHeight - pre.clientHeight - verticalBorders, 0);
 
 	frame.style.setProperty("--scrollbar-size", `${scrollbarSize}px`);
+	frame.style.setProperty("--scrollbar-height", `${scrollbarHeight}px`);
 };
 
 Copy.onClick = function (button, pre) {
