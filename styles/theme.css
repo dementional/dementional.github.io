@@ -10,12 +10,6 @@
 	--motif: rgba(114, 167, 118, 0.15);
 }
 
-[data-theme="light"] h3 {
-	color: var(--ink);
-	-webkit-text-stroke-width: 0;
-	text-shadow: none;
-}
-
 .theme-toggle {
 	position: fixed;
 	top: 1rem;
