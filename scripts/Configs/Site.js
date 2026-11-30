@@ -132,7 +132,7 @@ const Site = {
 					{ name: "A generated island with mountains and lakes", source: "images/projects/minecraft-generation-2.jpg" },
 					{ name: "Close up of the generated terrain", source: "images/projects/minecraft-generation-3.jpg" }
 				],
-				isLead: false
+				isLead: true
 			}
 		],
 
