@@ -42,19 +42,19 @@ const Site = {
 			{
 				name: "Rate limiter",
 				source: "samples/RateLimitService.luau",
-				text: "A token bucket per player and per action, it refills over time, only warns once when someone gets throttled and cleans up when they leave"
+				text: "Token bucket rate limiting for each player and action"
 			},
 
 			{
 				name: "Purchases",
 				source: "samples/ProductHandler.luau",
-				text: "Handles Robux purchases so nobody pays twice or loses what they bought, it keeps track of every purchase and only gives the okay once it's saved"
+				text: "Handles Robux purchases, saves them before granting so nothing gets lost"
 			},
 
 			{
 				name: "Leveling",
 				source: "samples/LevelService.luau",
-				text: "Gives players XP and levels them up, even a few levels at once if they get a lot of XP in one go"
+				text: "Gives players XP and levels them up"
 			}
 		],
 
