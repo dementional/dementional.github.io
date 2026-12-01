@@ -4,8 +4,9 @@ import Dom from "../Utility/Dom.js";
 const MEDIA_SELECTOR = "img.media, video.media";
 const GROUP_SELECTOR = ".gallery, .project-gallery";
 const LOCKED_CLASS = "is-locked";
+const SWIPE_DISTANCE = 40;
 
-const state = { items: [], index: 0 };
+const state = { items: [], index: 0, touchX: 0, touchY: 0 };
 
 const Lightbox = {};
 
@@ -37,20 +38,55 @@ Lightbox.getCopy = function (media) {
 	return copy;
 };
 
-Lightbox.setIndex = function (dialog, index) {
+Lightbox.getHint = function (copy) {
+	const hint = Dom.create("p", "lightbox-hint");
+	const browse = Dom.create("span", "lightbox-hint-browse");
+
+	hint.setAttribute("aria-hidden", "true");
+	browse.append(Dom.create("kbd", null, "←"), " ", Dom.create("kbd", null, "→"), ` ${copy.browseHintText} `);
+	hint.append(browse, Dom.create("kbd", null, "Esc"), ` ${copy.closeHintText}`);
+
+	return hint;
+};
+
+Lightbox.setIndex = function (dialog, index, direction) {
 	const count = state.items.length;
 	const wrappedIndex = (index + count) % count;
 	const stage = dialog.querySelector(".lightbox-stage");
 
 	state.index = wrappedIndex;
+	stage.dataset.direction = String(direction);
 	stage.replaceChildren(Lightbox.getCopy(state.items[wrappedIndex]));
+};
+
+Lightbox.step = function (dialog, direction) {
+	if (state.items.length < 2) return;
+
+	Lightbox.setIndex(dialog, state.index + direction, direction);
+};
+
+Lightbox.onTouchStart = function (event) {
+	const touch = event.touches[0];
+
+	state.touchX = touch.clientX;
+	state.touchY = touch.clientY;
+};
+
+Lightbox.onTouchEnd = function (dialog, event) {
+	const touch = event.changedTouches[0];
+	const deltaX = touch.clientX - state.touchX;
+	const deltaY = touch.clientY - state.touchY;
+	const isSwipe = Math.abs(deltaX) >= SWIPE_DISTANCE && Math.abs(deltaX) > Math.abs(deltaY);
+	if (!(isSwipe)) return;
+
+	Lightbox.step(dialog, -Math.sign(deltaX));
 };
 
 Lightbox.onOpen = function (dialog, media) {
 	state.items = Lightbox.getGroup(media);
 
 	dialog.classList.toggle("is-single", state.items.length < 2);
-	Lightbox.setIndex(dialog, state.items.indexOf(media));
+	Lightbox.setIndex(dialog, state.items.indexOf(media), 0);
 
 	document.documentElement.classList.add(LOCKED_CLASS);
 	dialog.showModal();
@@ -74,12 +110,14 @@ Lightbox.init = function () {
 	previousButton.setAttribute("aria-label", copy.previousText);
 	nextButton.setAttribute("aria-label", copy.nextText);
 
-	dialog.append(closeButton, previousButton, stage, nextButton);
+	dialog.append(closeButton, previousButton, stage, nextButton, Lightbox.getHint(copy));
 	document.body.append(dialog);
 
 	closeButton.addEventListener("click", () => dialog.close());
-	previousButton.addEventListener("click", () => Lightbox.setIndex(dialog, state.index - 1));
-	nextButton.addEventListener("click", () => Lightbox.setIndex(dialog, state.index + 1));
+	previousButton.addEventListener("click", () => Lightbox.step(dialog, -1));
+	nextButton.addEventListener("click", () => Lightbox.step(dialog, 1));
+	stage.addEventListener("touchstart", (event) => Lightbox.onTouchStart(event), { passive: true });
+	stage.addEventListener("touchend", (event) => Lightbox.onTouchEnd(dialog, event));
 	dialog.addEventListener("close", () => Lightbox.onClose(dialog));
 
 	dialog.addEventListener("click", (event) => {
@@ -90,8 +128,8 @@ Lightbox.init = function () {
 	});
 
 	dialog.addEventListener("keydown", (event) => {
-		if (event.key === "ArrowLeft") Lightbox.setIndex(dialog, state.index - 1);
-		if (event.key === "ArrowRight") Lightbox.setIndex(dialog, state.index + 1);
+		if (event.key === "ArrowLeft") Lightbox.step(dialog, -1);
+		if (event.key === "ArrowRight") Lightbox.step(dialog, 1);
 	});
 
 	for (const media of document.querySelectorAll(MEDIA_SELECTOR)) {

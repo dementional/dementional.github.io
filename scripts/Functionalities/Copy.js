@@ -26,7 +26,7 @@ Copy.onClick = function (button, pre) {
 
 	clearTimeout(Number(button.dataset.timer));
 
-	navigator.clipboard.writeText(pre.textContent)
+	navigator.clipboard.writeText(pre.querySelector("code").textContent)
 		.then(() => Copy.setLabel(button, scripting.copiedText, true))
 		.catch(() => Copy.setLabel(button, scripting.copyFailText, true))
 		.finally(() => {

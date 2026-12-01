@@ -53,6 +53,7 @@ Content.init = function () {
 		title.append(logo);
 
 		showcase.setAttribute("aria-labelledby", title.id);
+		showcase.dataset.link = Dom.getSlug(openSourceInfo.title);
 		showcase.querySelector(".tag").textContent = openSourceInfo.tag;
 		showcase.querySelector(".showcase-text").textContent = openSourceInfo.text;
 		showcase.querySelector(".showcase-panels").id = `${prefix}-panels`;
@@ -82,6 +83,7 @@ Content.init = function () {
 		const project = Dom.create("article", projectInfo.isLead ? "card project project-lead" : "card project");
 		const text = Dom.create("div", "project-text");
 
+		project.dataset.link = Dom.getSlug(projectInfo.name);
 		if (projectInfo.stat) text.append(Dom.create("span", "tag", projectInfo.stat));
 		text.append(Dom.create("h3", null, projectInfo.name));
 		if (projectInfo.text) text.append(Dom.createLinkedText("p", null, projectInfo.text, projectInfo.linkText, projectInfo.url));

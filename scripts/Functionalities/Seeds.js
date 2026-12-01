@@ -2,14 +2,14 @@ import Dom from "../Utility/Dom.js";
 
 const SEED_COLORS = ["#ffcd6e", "#72a776", "#8fd6b4", "#cead86", "#ff7375"];
 const MAX_SEEDS = 12;
-const BLOCKED_TARGETS = "a, button, input, pre, p, li, h1, h2, h3, .card, .media, .tag, .rail, .hero-icon, .tabs";
+const BLOCKED_TARGETS = ".lightbox";
 
 const Seeds = {};
 
-Seeds.isEmptyTarget = function (target) {
-	const isEmptyTarget = !target.closest(BLOCKED_TARGETS);
+Seeds.isAllowedTarget = function (target) {
+	const isAllowedTarget = !target.closest(BLOCKED_TARGETS);
 
-	return isEmptyTarget;
+	return isAllowedTarget;
 };
 
 Seeds.hasSelection = function () {
@@ -18,10 +18,8 @@ Seeds.hasSelection = function () {
 	return hasSelection;
 };
 
-Seeds.onClick = function (event) {
+Seeds.spawn = function (x, y) {
 	if (Dom.isReducedMotion()) return;
-	if (!(Seeds.isEmptyTarget(event.target))) return;
-	if (Seeds.hasSelection()) return;
 	if (document.querySelectorAll(".seed").length >= MAX_SEEDS) return;
 
 	const seed = Dom.create("span", "seed");
@@ -30,14 +28,21 @@ Seeds.onClick = function (event) {
 	const color = SEED_COLORS[Math.floor(Math.random() * SEED_COLORS.length)];
 
 	seed.setAttribute("aria-hidden", "true");
-	seed.style.left = `${event.clientX}px`;
-	seed.style.top = `${event.clientY}px`;
+	seed.style.left = `${x}px`;
+	seed.style.top = `${y}px`;
 	seed.style.setProperty("--drift", `${drift}px`);
 	seed.style.setProperty("--spin", `${spin}deg`);
 	seed.style.setProperty("--seed", color);
 
 	seed.addEventListener("animationend", () => seed.remove());
 	document.body.append(seed);
+};
+
+Seeds.onClick = function (event) {
+	if (!(Seeds.isAllowedTarget(event.target))) return;
+	if (Seeds.hasSelection()) return;
+
+	Seeds.spawn(event.clientX, event.clientY);
 };
 
 Seeds.init = function () {

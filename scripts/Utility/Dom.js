@@ -1,6 +1,7 @@
 const VIDEO_PATTERN = /\.(mp4|webm)$/i;
 const MARK_PATTERN = /\{\{(.+?)\}\}/;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const SLUG_PATTERN = /[^a-z0-9]+/g;
 
 const Dom = {};
 
@@ -14,6 +15,12 @@ Dom.isReducedMotion = function () {
 	const isReducedMotion = window.matchMedia(REDUCED_MOTION_QUERY).matches;
 
 	return isReducedMotion;
+};
+
+Dom.getSlug = function (text) {
+	const slug = text.toLowerCase().replace(SLUG_PATTERN, "-").replace(/^-|-$/g, "");
+
+	return slug;
 };
 
 Dom.create = function (tagName, className, text) {

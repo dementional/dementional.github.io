@@ -18,7 +18,9 @@ const Site = {
 	lightbox: {
 		closeText: "Close",
 		previousText: "Previous picture",
-		nextText: "Next picture"
+		nextText: "Next picture",
+		browseHintText: "to switch,",
+		closeHintText: "to close"
 	},
 
 	contacts: [
@@ -30,8 +32,8 @@ const Site = {
 	scripting: {
 		title: "Scripting:",
 
-		samplesTitle: "Code from my current project:",
-		samplesMedia: { name: "Gameplay from my current project", source: "images/projects/current-project.mp4" },
+		samplesTitle: "Code from what I'm making:",
+		samplesMedia: { name: "Gameplay from what I'm making", source: "images/projects/current-project.mp4" },
 		copyText: "Copy",
 		expandText: "Show all",
 		collapseText: "Show less",
@@ -191,7 +193,7 @@ const Site = {
 		contactText: "Message me on Discord"
 	},
 
-	footer: "Made by dementional :)",
+	footer: "Made with <3 by dementional",
 
 	sections: [
 		{ id: "top", color: "#ffcd6e" },

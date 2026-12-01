@@ -2,6 +2,8 @@ import Site from "../Configs/Site.js";
 import Dom from "../Utility/Dom.js";
 import Highlight from "../Utility/Highlight.js";
 
+const LOADED_EVENT = "sampleload";
+
 const Samples = {};
 
 Samples.setSelected = function (tabs, selectedTab, shouldFocus) {
@@ -17,13 +19,28 @@ Samples.setSelected = function (tabs, selectedTab, shouldFocus) {
 	if (shouldFocus) selectedTab.focus();
 };
 
-Samples.setGroup = function (prefix, sampleInfos) {
+Samples.getGutter = function (link, lineCount) {
+	const gutter = Dom.create("span", "code-lines");
+
+	gutter.setAttribute("aria-hidden", "true");
+
+	for (let line = 1; line <= lineCount; line++) {
+		const number = Dom.createLink("code-line", String(line), `#${link}/l${line}`);
+		number.tabIndex = -1;
+		gutter.append(number);
+	}
+
+	return gutter;
+};
+
+Samples.setGroup = function (prefix, linkPrefix, sampleInfos) {
 	const tabList = document.getElementById(`${prefix}-tabs`);
 	const panels = document.getElementById(`${prefix}-panels`);
 	const tabs = [];
 
 	sampleInfos.forEach((sampleInfo, index) => {
 		const id = `${prefix}-${index}`;
+		const link = `${linkPrefix}/${Dom.getSlug(sampleInfo.name)}`;
 		const tab = Dom.create("button", "tab", sampleInfo.name);
 		const panel = Dom.create("div", "panel");
 		const pre = Dom.create("pre", "code");
@@ -31,6 +48,7 @@ Samples.setGroup = function (prefix, sampleInfos) {
 
 		tab.id = `${id}-tab`;
 		tab.type = "button";
+		tab.dataset.link = link;
 		tab.setAttribute("role", "tab");
 		tab.setAttribute("aria-controls", `${id}-panel`);
 
@@ -52,7 +70,11 @@ Samples.setGroup = function (prefix, sampleInfos) {
 		fetch(sampleInfo.source)
 			.then((response) => response.text())
 			.then((source) => {
-				code.innerHTML = Highlight.getHtml(source.trimEnd());
+				const trimmedSource = source.trimEnd();
+
+				code.innerHTML = Highlight.getHtml(trimmedSource);
+				pre.prepend(Samples.getGutter(link, trimmedSource.split("\n").length));
+				panel.dispatchEvent(new Event(LOADED_EVENT));
 			})
 			.catch(() => {
 				code.textContent = `Couldn't load ${sampleInfo.source}`;
@@ -73,9 +95,9 @@ Samples.onTabKeyDown = function (event, tabs, index) {
 };
 
 Samples.init = function () {
-	Samples.setGroup("sample", Site.scripting.samples);
+	Samples.setGroup("sample", "code", Site.scripting.samples);
 	Site.scripting.openSourceProjects.forEach((openSourceInfo, index) => {
-		Samples.setGroup(`opensource-${index}`, openSourceInfo.samples);
+		Samples.setGroup(`opensource-${index}`, Dom.getSlug(openSourceInfo.title), openSourceInfo.samples);
 	});
 };
 
