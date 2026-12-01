@@ -7,7 +7,7 @@ const Site = {
 	},
 
 	intro: [
-		"I've been a Roblox developer for 7 years now and have accumulated experience over time, starting from free models all the way to making my own games from scratch",
+		"I've been making stuff on Roblox for 7 years, I started out messing with free models and now I make my own games from scratch",
 		"I can script, build UI and draw a bit"
 	],
 
@@ -63,7 +63,7 @@ const Site = {
 				title: "Placing Service",
 				logo: "images/placing-service.png",
 				tag: "Open source",
-				text: "I couldn't quite find a placement system that fit my use case, so I built my own from scratch and shared it, it handles object previewing, snapping, rotation and placement validation all in one place",
+				text: "I couldn't find a placement system that did what I needed, so I made my own and open sourced it",
 				links: [
 					{ text: "DevForum post", icon: "devforum", url: "https://devforum.roblox.com/t/opensource-placing-system-placing-service/3822456", isPrimary: true },
 					{ text: "GitHub", icon: "github", url: "https://github.com/dementional/PlacingService", isPrimary: false }
@@ -73,13 +73,13 @@ const Site = {
 					{
 						name: "Surface snapping",
 						source: "samples/PlacingTarget.luau",
-						text: "Gets the snapped CFrame the preview would be placed at based on where the mouse is, works on any surface"
+						text: "Snaps the preview to whatever surface the mouse is on"
 					},
 
 					{
 						name: "Validation",
 						source: "samples/PlacingValidation.luau",
-						text: "Checks if the object overlaps anything, the server also checks everything the client sends before placing it"
+						text: "Checks if the object overlaps anything, then the server checks again before placing it"
 					}
 				]
 			},
@@ -88,7 +88,7 @@ const Site = {
 				title: "Params Builder",
 				logo: "images/params-builder.png",
 				tag: "Open source",
-				text: "A small wrapper for RaycastParams and OverlapParams so you can update the included and excluded instances at runtime",
+				text: "A small wrapper for RaycastParams and OverlapParams that lets you change the filter lists while the game is running",
 				links: [
 					{ text: "DevForum post", icon: "devforum", url: "https://devforum.roblox.com/t/runtime-spatial-query-filters-params-builder/4616983", isPrimary: true }
 				],
@@ -103,7 +103,7 @@ const Site = {
 					{
 						name: "Include list",
 						source: "samples/ParamsBuilderFilters.luau",
-						text: "Adds or removes instances from the include list, duplicates are ignored"
+						text: "Adds or removes instances from the include list, skips duplicates"
 					}
 				]
 			}
@@ -117,7 +117,7 @@ const Site = {
 			{
 				name: "Where Seasons Pass",
 				stat: "2M+ visits",
-				text: "A game I was the sole scripter for up until August 2026, which can be played {link}",
+				text: "I was the only scripter on this game until August 2026, you can play it {link}",
 				linkText: "here",
 				url: "https://www.roblox.com/games/133288411471369/Where-Seasons-Pass",
 				media: { name: "Where Seasons Pass clip", source: "images/projects/where-seasons-pass.mp4" },
@@ -126,7 +126,7 @@ const Site = {
 
 			{
 				name: "Minecraft style generation",
-				text: "Terrain generation with multiple biomes, it makes snowy mountains, lakes, forests and caves, with a unique seed",
+				text: "Seeded terrain generation with snowy mountains, lakes, forests and caves",
 				gallery: [
 					{ name: "A generated island from above", source: "images/projects/minecraft-generation-1.jpg" },
 					{ name: "A generated island with mountains and lakes", source: "images/projects/minecraft-generation-2.jpg" },
@@ -180,12 +180,12 @@ const Site = {
 	prices: {
 		title: "Prices:",
 
-		note: "Prices are negotiable and really dependent on the amount of effort I have to put in",
+		note: "Prices are negotiable and depend on how much work it is",
 
 		lines: [
-			"I do not do percent",
-			"I do either Paysafe, Robux or Paypal (+tax)",
-			"I do not work long term"
+			"I don't do percent",
+			"I take Paysafe, Robux or PayPal (+tax)",
+			"I don't do long term work"
 		],
 
 		contactText: "Message me on Discord"
