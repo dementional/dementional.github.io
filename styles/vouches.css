@@ -1,0 +1,70 @@
+.vouch-list {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.vouch {
+	display: grid;
+	align-content: start;
+	gap: 0.85rem;
+	padding: 1.25rem;
+}
+
+.cards > .vouch {
+	gap: 0.85rem;
+}
+
+.vouch-head {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	min-width: 0;
+}
+
+.vouch-avatar {
+	flex: none;
+	width: 3.25rem;
+	height: 3.25rem;
+	border: 3px solid var(--outline);
+	border-radius: 50%;
+	background: var(--axis, var(--accent));
+	object-fit: cover;
+}
+
+.vouch-names {
+	display: grid;
+	min-width: 0;
+}
+
+.vouch-names h3 {
+	font-size: var(--step-1);
+	overflow-wrap: anywhere;
+}
+
+.card .vouch-username {
+	color: var(--text-soft);
+	font-size: var(--step--1);
+	overflow-wrap: anywhere;
+}
+
+.card .vouch-text {
+	color: var(--text);
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.stars {
+	display: flex;
+	gap: 0.15rem;
+	font-size: 1.35rem;
+	line-height: 1;
+}
+
+.star {
+	color: var(--star-off);
+	-webkit-text-stroke: 0.1em var(--outline);
+	paint-order: stroke fill;
+}
+
+.star.is-filled {
+	color: var(--star-on);
+}

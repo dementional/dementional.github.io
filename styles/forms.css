@@ -1,0 +1,165 @@
+.is-entering {
+	animation: form-rise 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) var(--enter-delay, 0ms) backwards;
+}
+
+.is-leaving {
+	pointer-events: none;
+	animation: form-fall 0.35s cubic-bezier(0.7, 0, 0.8, 0.3) forwards;
+}
+
+.is-flashing {
+	animation: form-flash 0.3s ease;
+}
+
+@keyframes form-rise {
+	from {
+		opacity: 0;
+		transform: translateY(0.9rem);
+	}
+}
+
+@keyframes form-fall {
+	to {
+		opacity: 0;
+		transform: translateY(0.9rem);
+	}
+}
+
+@keyframes form-flash {
+	from {
+		opacity: 0;
+		transform: translateY(-0.25rem);
+	}
+}
+
+.form-card {
+	display: grid;
+	gap: 1.25rem;
+	justify-items: stretch;
+	width: 100%;
+	padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.form-card .pill {
+	justify-self: start;
+}
+
+.field {
+	display: grid;
+	gap: 0.4rem;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.field-label {
+	padding: 0;
+	color: var(--text);
+	font: 400 var(--step-1) / 1.2 var(--font-display);
+}
+
+.input {
+	width: 100%;
+	padding: 0.6rem 0.8rem;
+	border: 3px solid var(--outline);
+	border-radius: var(--radius-small);
+	background: var(--input-bg);
+	color: var(--text);
+	font: 500 var(--step-0) / 1.4 var(--font-text);
+	-webkit-user-select: text;
+	user-select: text;
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card .input {
+	background: var(--card-input-bg);
+}
+
+.input:focus-visible {
+	outline: 3px solid var(--axis, var(--focus));
+	outline-offset: 2px;
+}
+
+.secret {
+	position: relative;
+	display: block;
+}
+
+.secret .input {
+	padding-right: 3rem;
+}
+
+.secret-toggle {
+	position: absolute;
+	top: 50%;
+	right: 0.45rem;
+	display: grid;
+	place-items: center;
+	width: 2.2rem;
+	height: 2.2rem;
+	padding: 0.4rem;
+	border: 0;
+	border-radius: var(--radius-small);
+	background: transparent;
+	color: var(--text-soft);
+	cursor: pointer;
+	transform: translateY(-50%);
+	transition: color 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.secret-toggle:hover,
+.secret-toggle:focus-visible {
+	color: var(--text);
+}
+
+.secret-toggle:active {
+	transform: translateY(-50%) scale(0.88);
+}
+
+.secret-toggle:focus-visible {
+	outline: 3px solid var(--axis, var(--focus));
+	outline-offset: 0;
+}
+
+.secret-toggle .icon {
+	width: 100%;
+	height: 100%;
+}
+
+textarea.input {
+	min-height: 7rem;
+	resize: vertical;
+}
+
+.card .field-hint,
+.field-hint {
+	justify-self: end;
+	color: var(--text-soft);
+	font-size: var(--step--1);
+}
+
+.card .form-status {
+	min-height: 1.6em;
+	margin-bottom: -0.5rem;
+	color: var(--text-soft);
+}
+
+.card .form-status.is-error {
+	color: var(--error);
+}
+
+button.pill {
+	cursor: pointer;
+}
+
+.pill:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.pill-small {
+	min-height: 2.2rem;
+	padding: 0.25rem 0.9rem 0.35rem;
+	font-size: var(--step-0);
+}

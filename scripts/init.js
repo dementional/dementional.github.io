@@ -11,7 +11,11 @@ import Videos from "./Functionalities/Videos.js";
 import Links from "./Functionalities/Links.js";
 import Fireflies from "./Functionalities/Fireflies.js";
 import Reveal from "./Functionalities/Reveal.js";
+import Vouches from "./Functionalities/Vouches.js";
+import Login from "./Functionalities/Login.js";
+import VouchForm from "./Functionalities/VouchForm.js";
+import VouchAdmin from "./Functionalities/VouchAdmin.js";
 
-const FUNCTIONALITIES = [Theme, Content, Samples, Rail, Copy, Collapse, Face, Seeds, Lightbox, Videos, Links, Fireflies, Reveal];
+const FUNCTIONALITIES = [Theme, Content, Samples, Rail, Copy, Collapse, Face, Seeds, Lightbox, Videos, Links, Fireflies, Reveal, Vouches, Login, VouchForm, VouchAdmin];
 
 for (const functionality of FUNCTIONALITIES) functionality.init();

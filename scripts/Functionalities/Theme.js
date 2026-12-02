@@ -2,6 +2,7 @@ import Site from "../Configs/Site.js";
 import Dom from "../Utility/Dom.js";
 
 const STORAGE_KEY = "theme";
+const BAR_COLOR_PROPERTY = "--page-bg";
 
 const root = document.documentElement;
 
@@ -21,10 +22,16 @@ Theme.getNext = function () {
 	return nextInfo;
 };
 
+Theme.getBarColor = function () {
+	const barColor = getComputedStyle(root).getPropertyValue(BAR_COLOR_PROPERTY).trim();
+
+	return barColor;
+};
+
 Theme.setTheme = function (button, themeInfo) {
 	root.dataset.theme = themeInfo.name;
 	button.setAttribute("aria-label", themeInfo.label);
-	document.querySelector('meta[name="theme-color"]').content = themeInfo.color;
+	document.querySelector('meta[name="theme-color"]').content = Theme.getBarColor();
 };
 
 Theme.setSpinning = function (button) {

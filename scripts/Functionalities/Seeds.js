@@ -1,6 +1,6 @@
 import Dom from "../Utility/Dom.js";
 
-const SEED_COLORS = ["#ffcd6e", "#72a776", "#8fd6b4", "#cead86", "#ff7375"];
+const SEED_COLORS = ["var(--seed-1)", "var(--seed-2)", "var(--seed-3)", "var(--seed-4)", "var(--seed-5)"];
 const MAX_SEEDS = 12;
 const BLOCKED_TARGETS = ".lightbox";
 

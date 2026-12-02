@@ -1,0 +1,70 @@
+.login-toggle {
+	right: calc(2rem + 2.6rem + 0.6rem);
+	background: var(--surface);
+	color: var(--text);
+}
+
+.login {
+	width: min(24rem, 100vw - 2rem);
+	max-width: none;
+	margin: auto;
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	background: transparent;
+	color: var(--text);
+}
+
+.login .login-card {
+	background: var(--login-bg);
+}
+
+.login .input {
+	background: var(--input-bg);
+}
+
+.login::backdrop {
+	background: var(--backdrop-soft);
+}
+
+.login[open]::backdrop {
+	animation: login-fade-in 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.login[open] .login-card {
+	animation: form-rise 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.login.is-closing::backdrop {
+	animation: login-fade-out 0.35s cubic-bezier(0.7, 0, 0.8, 0.3) forwards;
+}
+
+.login.is-closing .login-card {
+	pointer-events: none;
+	animation: form-fall 0.35s cubic-bezier(0.7, 0, 0.8, 0.3) forwards;
+}
+
+@keyframes login-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes login-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+.card .login-title {
+	color: var(--text);
+	font-size: var(--step-2);
+	-webkit-text-stroke-width: 0;
+	text-shadow: none;
+}
+
+@media (max-width: 600px) {
+	.login-toggle {
+		right: calc(1.75rem + 2.25rem + 0.5rem);
+	}
+}

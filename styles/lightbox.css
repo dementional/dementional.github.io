@@ -27,7 +27,7 @@ video.media {
 }
 
 .lightbox::backdrop {
-	background: rgba(14, 15, 18, 0.88);
+	background: var(--backdrop);
 }
 
 .lightbox-stage {
@@ -43,10 +43,16 @@ video.media {
 	display: block;
 	max-width: 100%;
 	max-height: calc(100dvh - 5rem);
-	border: 3px solid var(--stroke);
+	border: 3px solid var(--outline);
 	border-radius: var(--radius-small);
-	background: var(--card-dark);
-	box-shadow: 0 6px 0 var(--stroke);
+	background: var(--panel-surface);
+	box-shadow: 0 6px 0 var(--outline);
+}
+
+.lightbox-stage video {
+	width: min(100%, calc((100dvh - 7rem) * 16 / 9));
+	aspect-ratio: 16 / 9;
+	object-fit: contain;
 }
 
 .lightbox-button {
@@ -56,25 +62,26 @@ video.media {
 	height: 44px;
 	padding: 0 0 4px;
 	box-sizing: border-box;
-	border: 3px solid var(--stroke);
+	border: 3px solid var(--panel-outline);
 	border-radius: 50%;
-	background: var(--card-dark);
-	color: var(--soft-dark);
-	box-shadow: 0 3px 0 var(--stroke);
-	font: 400 1.9rem / 1 var(--display);
+	background: var(--panel-surface);
+	color: var(--panel-text);
+	box-shadow: 0 var(--raise) 0 var(--panel-outline);
+	font: 400 1.9rem / 1 var(--font-display);
 	cursor: pointer;
 	transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .lightbox-button:hover,
 .lightbox-button:focus-visible {
-	background: var(--secondary-dark);
-	transform: translateY(-1px);
+	background: var(--panel-hover);
+	transform: translateY(var(--lift-hover));
+	box-shadow: 0 var(--raise-hover) 0 var(--panel-outline);
 }
 
 .lightbox-button:active {
-	transform: translateY(2px);
-	box-shadow: 0 1px 0 var(--stroke);
+	transform: translateY(var(--lift-press));
+	box-shadow: 0 var(--raise-press) 0 var(--panel-outline);
 }
 
 .lightbox-close {
@@ -116,7 +123,7 @@ video.media {
 	bottom: clamp(0.5rem, 1.5vw, 1rem);
 	left: 50%;
 	margin: 0;
-	color: var(--soft-dark);
+	color: var(--panel-text);
 	font-size: 0.9rem;
 	white-space: nowrap;
 	transform: translateX(-50%);
@@ -127,11 +134,11 @@ video.media {
 	min-width: 1.6em;
 	padding: 0.1em 0.4em 0.2em;
 	box-sizing: border-box;
-	border: 2px solid var(--stroke);
+	border: 2px solid var(--panel-outline);
 	border-radius: 6px;
-	background: var(--card-dark);
-	box-shadow: 0 2px 0 var(--stroke);
-	font: 400 0.8rem / 1.2 var(--mono);
+	background: var(--panel-surface);
+	box-shadow: 0 2px 0 var(--panel-outline);
+	font: 400 0.8rem / 1.2 var(--font-mono);
 	text-align: center;
 }
 

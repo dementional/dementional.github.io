@@ -98,11 +98,12 @@ Content.init = function () {
 	for (const otherInfo of projects.other) {
 		const item = Dom.create("article", "card project");
 		const text = Dom.create("div", "project-text");
+		const title = Dom.create("h3", null, otherInfo.name);
 
-		const line = Dom.createLinkedText("p", null, otherInfo.text, otherInfo.linkText, otherInfo.url);
-		if (otherInfo.isWinner) line.append(" ", Dom.create("span", "tag tag-inline", projects.winnerText));
+		item.dataset.link = Dom.getSlug(otherInfo.name);
+		if (otherInfo.isWinner) title.append(" ", Dom.create("span", "tag tag-inline", projects.winnerText));
 
-		text.append(line);
+		text.append(title, Dom.createLinkedText("p", null, otherInfo.text, otherInfo.linkText, otherInfo.url));
 
 		item.append(Dom.createMedia(otherInfo.media), text);
 		other.append(item);

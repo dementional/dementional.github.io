@@ -4,7 +4,7 @@
 }
 
 .gallery .media {
-	box-shadow: 0 6px 0 var(--line);
+	box-shadow: 0 6px 0 var(--outline);
 }
 
 .gallery-icons {

@@ -1,0 +1,8 @@
+name = "vouches"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vouches"
+database_id = "3e12edbe-2d9b-4e21-8d0e-47b6cb852139"

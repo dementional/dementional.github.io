@@ -5,6 +5,7 @@ const INSET_PROPERTY = "--rail-inset";
 const MIN_THUMB_HEIGHT = 40;
 
 const entries = [];
+const state = { isDragging: false, grabOffset: 0 };
 
 const Rail = {};
 
@@ -57,9 +58,16 @@ Rail.getSectionTop = function (section) {
 	return top;
 };
 
+Rail.getVisible = function () {
+	const visible = entries.filter((entry) => !(entry.section.hidden));
+
+	return visible;
+};
+
 Rail.getCurrent = function () {
+	const visible = Rail.getVisible();
 	const middle = window.scrollY + window.innerHeight / 2;
-	const current = entries.findLast((entry) => Rail.getSectionTop(entry.section) <= middle) ?? entries[0];
+	const current = visible.findLast((entry) => Rail.getSectionTop(entry.section) <= middle) ?? visible[0];
 
 	return current;
 };
@@ -68,9 +76,15 @@ Rail.setLayout = function (rail) {
 	const metrics = Rail.getMetrics(rail);
 	const halfView = window.innerHeight / 2;
 	const markEnd = metrics.inset * 2 + metrics.trackHeight - metrics.markInset;
+	const visible = Rail.getVisible();
 
-	entries.forEach((entry, index) => {
-		const nextEntry = entries[index + 1];
+	for (const entry of entries) {
+		entry.mark.hidden = entry.section.hidden;
+		if (entry.label) entry.label.hidden = entry.section.hidden;
+	}
+
+	visible.forEach((entry, index) => {
+		const nextEntry = visible[index + 1];
 		const top = index === 0 ? metrics.markInset : Rail.getThumbCenter(metrics, Rail.getSectionTop(entry.section) - halfView);
 		const bottom = nextEntry ? Rail.getThumbCenter(metrics, Rail.getSectionTop(nextEntry.section) - halfView) : markEnd;
 
@@ -99,13 +113,43 @@ Rail.onScroll = function (rail) {
 	}
 };
 
-Rail.onPointerDown = function (rail, event) {
+Rail.getScrollTop = function (rail, clientY, grabOffset) {
 	const metrics = Rail.getMetrics(rail);
 	const bounds = rail.getBoundingClientRect();
-	const thumbTop = event.clientY - bounds.top - rail.clientTop - metrics.inset - metrics.thumbHeight / 2;
+	const thumbTop = clientY - bounds.top - rail.clientTop - metrics.inset - grabOffset;
 	const scrollRatio = metrics.travel > 0 ? Math.min(Math.max(thumbTop / metrics.travel, 0), 1) : 0;
+	const scrollTop = scrollRatio * metrics.scrollRange;
 
-	window.scrollTo({ top: scrollRatio * metrics.scrollRange, behavior: "smooth" });
+	return scrollTop;
+};
+
+Rail.onPointerDown = function (rail, event) {
+	if (event.button !== 0) return;
+
+	const thumb = rail.querySelector(".rail-thumb");
+	const isOnThumb = event.target === thumb;
+	const thumbBounds = thumb.getBoundingClientRect();
+
+	event.preventDefault();
+	state.isDragging = true;
+	state.grabOffset = isOnThumb ? event.clientY - thumbBounds.top : thumbBounds.height / 2;
+	rail.setPointerCapture(event.pointerId);
+	rail.classList.add("is-dragging");
+
+	if (isOnThumb) return;
+
+	window.scrollTo({ top: Rail.getScrollTop(rail, event.clientY, state.grabOffset), behavior: "smooth" });
+};
+
+Rail.onPointerMove = function (rail, event) {
+	if (!(state.isDragging)) return;
+
+	window.scrollTo({ top: Rail.getScrollTop(rail, event.clientY, state.grabOffset), behavior: "instant" });
+};
+
+Rail.onPointerUp = function (rail) {
+	state.isDragging = false;
+	rail.classList.remove("is-dragging");
 };
 
 Rail.init = function () {
@@ -136,6 +180,9 @@ Rail.init = function () {
 	}
 
 	rail.addEventListener("pointerdown", (event) => Rail.onPointerDown(rail, event));
+	rail.addEventListener("pointermove", (event) => Rail.onPointerMove(rail, event));
+	rail.addEventListener("pointerup", () => Rail.onPointerUp(rail));
+	rail.addEventListener("pointercancel", () => Rail.onPointerUp(rail));
 	window.addEventListener("scroll", () => Rail.onScroll(rail), { passive: true });
 
 	new ResizeObserver(() => Rail.setLayout(rail)).observe(document.body);

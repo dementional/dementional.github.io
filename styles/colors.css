@@ -1,0 +1,140 @@
+:root,
+[data-theme="dark"] {
+	--page-bg: #24262e;
+	--surface: #2f313a;
+	--input-bg: #2f313a;
+	--card-input-bg: #24262e;
+	--login-bg: #24262e;
+	--placeholder: #272932;
+	--text: #ffffff;
+	--text-soft: #ffffff;
+	--heading: #ffffff;
+	--outline: #191a1f;
+	--dots: #191a1f;
+	--grain: rgba(230, 223, 205, 0.07);
+	--motif: rgba(143, 214, 180, 0.07);
+
+	--accent: #ffcd6e;
+	--on-accent: #191a1f;
+	--focus: #ffcd6e;
+	--link: #75acff;
+	--link-hover: #9ec5ff;
+	--mark: #ff7375;
+	--greeting-name: #ffcd6e;
+	--wink: #ffcd6e;
+	--leaf: #72a776;
+	--error: #ff7375;
+	--star-on: #ffcd6e;
+	--star-off: #4c505e;
+	--badge-fill: #191a1f;
+	--rail-track: #2f313a;
+
+	--firefly: #ffcd6e;
+	--firefly-glow: rgba(255, 205, 110, 0.55);
+	--firefly-haze: rgba(255, 205, 110, 0.18);
+	--backdrop: rgba(14, 15, 18, 0.88);
+	--backdrop-soft: rgba(14, 15, 18, 0.7);
+
+	--panel-bg: #191a1f;
+	--panel-surface: #2f313a;
+	--panel-hover: #4c505e;
+	--panel-muted: #4c505e;
+	--panel-text: #d9dbe3;
+	--panel-outline: #191a1f;
+
+	--syntax-keyword: #ff7375;
+	--syntax-type: #75acff;
+	--syntax-string: #8fd6b4;
+	--syntax-number: #ffcd6e;
+	--syntax-call: #e6dfcd;
+	--syntax-const: #cead86;
+	--syntax-comment: #8a705a;
+
+	--section-top: #ffcd6e;
+	--section-x: #f07a7f;
+	--section-y: #7fd49a;
+	--section-z: #6fa4f5;
+	--section-vouches: #8fd6b4;
+	--section-prices: #ffcd6e;
+
+	--price-dot-1: #ffcd6e;
+	--price-dot-2: #ff7375;
+	--price-dot-3: #75acff;
+	--price-dot-4: #72a776;
+
+	--seed-1: #ffcd6e;
+	--seed-2: #72a776;
+	--seed-3: #8fd6b4;
+	--seed-4: #cead86;
+	--seed-5: #ff7375;
+}
+
+[data-theme="light"] {
+	--page-bg: #efe7d6;
+	--surface: #fbf7ee;
+	--input-bg: #fbf7ee;
+	--card-input-bg: #efe7d6;
+	--login-bg: #efe7d6;
+	--placeholder: #f3ecdd;
+	--text: #26272e;
+	--text-soft: #26272e;
+	--heading: #ffffff;
+	--outline: #191a1f;
+	--dots: #191a1f;
+	--grain: rgba(138, 112, 90, 0.11);
+	--motif: rgba(114, 167, 118, 0.15);
+
+	--accent: #ffcd6e;
+	--on-accent: #191a1f;
+	--focus: #ffcd6e;
+	--link: #597eb6;
+	--link-hover: #6998e0;
+	--mark: #ff7375;
+	--greeting-name: #ffcd6e;
+	--wink: #ffcd6e;
+	--leaf: #72a776;
+	--error: #ff7375;
+	--star-on: #ffcd6e;
+	--star-off: #cead86;
+	--badge-fill: #191a1f;
+	--rail-track: #e6dfcd;
+
+	--firefly: #ffcd6e;
+	--firefly-glow: rgba(255, 205, 110, 0.55);
+	--firefly-haze: rgba(255, 205, 110, 0.18);
+	--backdrop: rgba(14, 15, 18, 0.88);
+	--backdrop-soft: rgba(14, 15, 18, 0.7);
+
+	--panel-bg: #191a1f;
+	--panel-surface: #2f313a;
+	--panel-hover: #4c505e;
+	--panel-muted: #4c505e;
+	--panel-text: #d9dbe3;
+	--panel-outline: #191a1f;
+
+	--syntax-keyword: #ff7375;
+	--syntax-type: #75acff;
+	--syntax-string: #8fd6b4;
+	--syntax-number: #ffcd6e;
+	--syntax-call: #e6dfcd;
+	--syntax-const: #cead86;
+	--syntax-comment: #8a705a;
+
+	--section-top: #ffcd6e;
+	--section-x: #f07a7f;
+	--section-y: #7fd49a;
+	--section-z: #6fa4f5;
+	--section-vouches: #8fd6b4;
+	--section-prices: #ffcd6e;
+
+	--price-dot-1: #ffcd6e;
+	--price-dot-2: #ff7375;
+	--price-dot-3: #75acff;
+	--price-dot-4: #72a776;
+
+	--seed-1: #ffcd6e;
+	--seed-2: #72a776;
+	--seed-3: #8fd6b4;
+	--seed-4: #cead86;
+	--seed-5: #ff7375;
+}

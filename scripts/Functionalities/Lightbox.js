@@ -28,6 +28,8 @@ Lightbox.getCopy = function (media) {
 		copy.loop = true;
 		copy.muted = true;
 		copy.playsInline = true;
+		copy.poster = media.poster;
+		copy.currentTime = media.currentTime;
 		copy.setAttribute("aria-label", media.getAttribute("aria-label") ?? "");
 
 		return copy;

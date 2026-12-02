@@ -1,16 +1,5 @@
-[data-theme="light"] {
-	--bg: #efe7d6;
-	--card: #fbf7ee;
-	--ink: #26272e;
-	--soft: #565a68;
-	--line: var(--stroke);
-	--heading: #fffaf0;
-	--secondary: var(--maple);
-	--grain: rgba(138, 112, 90, 0.11);
-	--motif: rgba(114, 167, 118, 0.15);
-}
-
-.theme-toggle {
+.theme-toggle,
+.login-toggle {
 	position: fixed;
 	top: 1rem;
 	right: 2rem;
@@ -20,25 +9,29 @@
 	padding: 0;
 	display: grid;
 	place-items: center;
-	border: 3px solid var(--line);
+	border: 3px solid var(--outline);
 	border-radius: 999px;
-	background: var(--yellow);
-	color: var(--stroke);
-	box-shadow: 0 4px 0 var(--line);
+	background: var(--accent);
+	color: var(--on-accent);
+	box-shadow: 0 var(--raise) 0 var(--outline);
 	cursor: pointer;
 	transition: background-color 0.3s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
-.theme-toggle:hover {
-	transform: translateY(-1px);
+.theme-toggle:hover,
+.login-toggle:hover {
+	transform: translateY(var(--lift-hover));
+	box-shadow: 0 var(--raise-hover) 0 var(--outline);
 }
 
-.theme-toggle:active {
-	transform: translateY(2px);
-	box-shadow: 0 2px 0 var(--line);
+.theme-toggle:active,
+.login-toggle:active {
+	transform: translateY(var(--lift-press));
+	box-shadow: 0 var(--raise-press) 0 var(--outline);
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.login-toggle svg {
 	grid-area: 1 / 1;
 	width: 1.4rem;
 	height: 1.4rem;
@@ -66,20 +59,16 @@
 	display: block;
 }
 
-@media (max-width: 1100px) {
-	.theme-toggle {
-		position: absolute;
-	}
-}
-
 @media (max-width: 600px) {
-	.theme-toggle {
+	.theme-toggle,
+	.login-toggle {
 		width: 2.25rem;
 		height: 2.25rem;
 		right: 1.75rem;
 	}
 
-	.theme-toggle svg {
+	.theme-toggle svg,
+	.login-toggle svg {
 		width: 1.2rem;
 		height: 1.2rem;
 	}

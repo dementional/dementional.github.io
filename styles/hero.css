@@ -18,7 +18,7 @@
 	display: block;
 	width: 100%;
 	height: 100%;
-	color: var(--green);
+	color: var(--leaf);
 }
 
 .greeting {
@@ -29,7 +29,7 @@
 }
 
 .greeting .outline {
-	color: var(--yellow);
+	color: var(--greeting-name);
 	font-size: 1em;
 	-webkit-text-stroke-width: inherit;
 	text-shadow: inherit;
@@ -41,7 +41,7 @@
 }
 
 .face.is-winking {
-	color: var(--yellow);
+	color: var(--wink);
 	transform: rotate(-6deg);
 }
 
@@ -59,7 +59,7 @@
 }
 
 .facts {
-	color: var(--soft);
+	color: var(--text-soft);
 }
 
 .contacts {

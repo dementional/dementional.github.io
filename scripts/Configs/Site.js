@@ -33,7 +33,7 @@ const Site = {
 		title: "Scripting:",
 
 		samplesTitle: "Code from what I'm making:",
-		samplesMedia: { name: "Gameplay from what I'm making", source: "images/projects/current-project.mp4" },
+		samplesMedia: { name: "Gameplay from what I'm making", source: "images/projects/current-project.mp4", poster: "images/projects/current-project-poster.jpg" },
 		copyText: "Copy",
 		expandText: "Show all",
 		collapseText: "Show less",
@@ -54,9 +54,9 @@ const Site = {
 			},
 
 			{
-				name: "Leveling",
-				source: "samples/LevelService.luau",
-				text: "Gives players XP and levels them up"
+				name: "Rollback",
+				source: "samples/ObjectReconciliationService.luau",
+				text: "Predicts edits on the client and rolls them back if the server says no"
 			}
 		],
 
@@ -122,7 +122,7 @@ const Site = {
 				text: "I was the only scripter on this game until August 2026, you can play it {link}",
 				linkText: "here",
 				url: "https://www.roblox.com/games/133288411471369/Where-Seasons-Pass",
-				media: { name: "Where Seasons Pass clip", source: "images/projects/where-seasons-pass.mp4" },
+				media: { name: "Where Seasons Pass clip", source: "images/projects/where-seasons-pass.mp4", poster: "images/projects/where-seasons-pass-poster.jpg" },
 				isLead: true
 			},
 
@@ -143,26 +143,28 @@ const Site = {
 
 		other: [
 			{
-				text: "Made for the Coneland Jam (2024) - collabed with some friends: {link}",
-				linkText: "Floody Timer",
+				name: "Floody Timer",
+				text: "Made for the Coneland Jam (2024) - collabed with some friends, you can play it {link}",
+				linkText: "here",
 				url: "https://www.roblox.com/games/86625313920697/Floody-Timer",
 				media: { name: "Floody Timer thumbnail", source: "images/projects/floody-timer.jpg" },
 				isWinner: false
 			},
 
 			{
-				text: "Made for the Freezing Jam (2024) - solo game: {link}",
-				linkText: "Jolly Fighting",
+				name: "Jolly Fighting",
+				text: "Made for the Freezing Jam (2024) - solo game, you can play it {link}",
+				linkText: "here",
 				url: "https://www.roblox.com/games/92150708856641/Jolly-Fighting",
-				media: { name: "Jolly Fighting gameplay", source: "images/projects/jolly-fighting.mp4" },
+				media: { name: "Jolly Fighting gameplay", source: "images/projects/jolly-fighting.mp4", poster: "images/projects/jolly-fighting-poster.jpg" },
 				isWinner: true
 			}
 		]
 	},
 
 	interface: {
-		title: "Icons/thumbnails & user interface:",
-		iconsTitle: "Icons/thumbnails:",
+		title: "Icons, thumbnails & user interface:",
+		iconsTitle: "Icons & thumbnails:",
 
 		icons: [
 			{ name: "ATOM icon", source: "images/gallery/atom-icon.png", shape: "Square" },
@@ -172,11 +174,28 @@ const Site = {
 		interfaceTitle: "User interface:",
 
 		interface: [
-			{ name: "Building UI with the properties and components panels", source: "images/gallery/ui-building.jpg", shape: "Wide" },
+			{ name: "Building menu with the properties and components panels", source: "images/gallery/ui-building.jpg", shape: "Wide" },
 			{ name: "Add objects menu", source: "images/gallery/ui-add-objects.jpg", shape: "Wide" },
 			{ name: "Main menu", source: "images/gallery/ui-main-menu.jpg", shape: "Wide" },
 			{ name: "Universe select screen", source: "images/gallery/ui-universe-select.jpg", shape: "Wide" }
 		]
+	},
+
+	vouches: {
+		title: "Vouches:",
+		apiUrl: "https://vouches.dementional.workers.dev",
+		ratingText: "{rating} out of 5 stars"
+	},
+
+	login: {
+		buttonLabel: "Log in",
+		title: "Log in",
+		codeLabel: "Code",
+		showText: "Show code",
+		sendText: "Log in",
+		sendingText: "Checking..",
+		wrongText: "That code doesn't work",
+		failText: "Something went wrong, try again in a bit"
 	},
 
 	prices: {
@@ -196,16 +215,17 @@ const Site = {
 	footer: "Made with <3 by dementional",
 
 	sections: [
-		{ id: "top", color: "#ffcd6e" },
-		{ id: "x", axis: "X", name: "Scripting", color: "#f07a7f" },
-		{ id: "y", axis: "Y", name: "Working projects", color: "#7fd49a" },
-		{ id: "z", axis: "Z", name: "Icons/thumbnails & user interface", color: "#6fa4f5" },
-		{ id: "prices", color: "#cead86" }
+		{ id: "top", color: "var(--section-top)" },
+		{ id: "x", axis: "X", name: "Scripting", color: "var(--section-x)" },
+		{ id: "y", axis: "Y", name: "Working projects", color: "var(--section-y)" },
+		{ id: "z", axis: "Z", name: "Icons, thumbnails & user interface", color: "var(--section-z)" },
+		{ id: "vouches", color: "var(--section-vouches)" },
+		{ id: "prices", color: "var(--section-prices)" }
 	],
 
 	themes: [
-		{ name: "dark", label: "Switch to light theme", color: "#24262e" },
-		{ name: "light", label: "Switch to dark theme", color: "#efe7d6" }
+		{ name: "dark", label: "Switch to light theme" },
+		{ name: "light", label: "Switch to dark theme" }
 	]
 };
 

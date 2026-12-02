@@ -6,7 +6,7 @@
 }
 
 .price-note {
-	color: var(--soft);
+	color: var(--text-soft);
 	font-size: var(--step-1);
 }
 
@@ -16,7 +16,7 @@
 	margin-top: -0.75rem;
 	padding: 0;
 	list-style: none;
-	font: 400 var(--step-2) / 1.35 var(--display);
+	font: 400 var(--step-2) / 1.35 var(--font-display);
 }
 
 .price-lines li {
@@ -30,20 +30,20 @@
 	flex: none;
 	width: 0.75rem;
 	height: 0.75rem;
-	border: 2px solid var(--stroke);
+	border: 2px solid var(--outline);
 	border-radius: 999px;
-	background: var(--yellow);
+	background: var(--price-dot-1);
 	transform: translateY(0.05em);
 }
 
 .price-lines li:nth-child(4n + 2)::before {
-	background: var(--red);
+	background: var(--price-dot-2);
 }
 
 .price-lines li:nth-child(4n + 3)::before {
-	background: var(--blue);
+	background: var(--price-dot-3);
 }
 
 .price-lines li:nth-child(4n)::before {
-	background: var(--green);
+	background: var(--price-dot-4);
 }

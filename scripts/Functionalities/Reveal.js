@@ -9,6 +9,8 @@ const STAGGER_LIMIT = 5;
 const REVEAL_CLASS = "reveal";
 const VISIBLE_CLASS = "is-visible";
 
+const state = { observer: null };
+
 const Reveal = {};
 
 Reveal.getDelay = function (element) {
@@ -28,16 +30,24 @@ Reveal.onIntersect = function (observer, entries) {
 	}
 };
 
+Reveal.observe = function (elements) {
+	const observer = state.observer;
+	if (!(observer)) return;
+
+	for (const element of elements) {
+		element.classList.add(REVEAL_CLASS);
+		element.style.setProperty("--reveal-delay", `${Reveal.getDelay(element)}ms`);
+		observer.observe(element);
+	}
+};
+
 Reveal.init = function () {
 	if (Dom.isReducedMotion()) return;
 
 	const observer = new IntersectionObserver((entries) => Reveal.onIntersect(observer, entries), { rootMargin: "0px 0px -8% 0px" });
 
-	for (const element of document.querySelectorAll(REVEAL_SELECTOR)) {
-		element.classList.add(REVEAL_CLASS);
-		element.style.setProperty("--reveal-delay", `${Reveal.getDelay(element)}ms`);
-		observer.observe(element);
-	}
+	state.observer = observer;
+	Reveal.observe(document.querySelectorAll(REVEAL_SELECTOR));
 
 	document.querySelectorAll(HERO_SELECTOR).forEach((element, index) => {
 		element.classList.add(REVEAL_CLASS);
