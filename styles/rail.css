@@ -30,8 +30,17 @@
 	position: absolute;
 	left: var(--mark-inset);
 	right: var(--mark-inset);
-	border-radius: 999px;
 	opacity: 0.45;
+}
+
+.rail-mark.is-first {
+	border-top-left-radius: 999px;
+	border-top-right-radius: 999px;
+}
+
+.rail-mark.is-last {
+	border-bottom-left-radius: 999px;
+	border-bottom-right-radius: 999px;
 }
 
 .rail-thumb {

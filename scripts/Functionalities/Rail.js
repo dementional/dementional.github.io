@@ -88,6 +88,8 @@ Rail.setLayout = function (rail) {
 		const top = index === 0 ? metrics.markInset : Rail.getThumbCenter(metrics, Rail.getSectionTop(entry.section) - halfView);
 		const bottom = nextEntry ? Rail.getThumbCenter(metrics, Rail.getSectionTop(nextEntry.section) - halfView) : markEnd;
 
+		entry.mark.classList.toggle("is-first", index === 0);
+		entry.mark.classList.toggle("is-last", !(nextEntry));
 		entry.mark.style.top = `${top}px`;
 		entry.mark.style.height = `${Math.max(bottom - top, 0)}px`;
 		if (!(entry.label)) return;
